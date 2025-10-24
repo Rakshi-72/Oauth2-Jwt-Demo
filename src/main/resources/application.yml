@@ -1,0 +1,36 @@
+spring:
+  application.name: Oauth2 Jwt Demo
+  # Key Vault is commented out, we are using environment variables
+  # cloud:
+  #   azure:
+  #     keyvault:
+  #       secret:
+  #         endpoint: https://springboot-jwt-demo-app.vault.azure.net/
+  security:
+    oauth2:
+      client:
+        registration:
+          azure:
+            provider: azure
+            # FIX: Use underscores to match the environment variables
+            client-id: ${AZURE_CLIENT_ID}
+            client-secret: ${AZURE_CLIENT_SECRET}
+            scope: openid, profile, email
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+        provider:
+          azure:
+            # FIX: Use underscores here too
+            issuer-uri: https://login.microsoftonline.com/${AZURE_TENANT_ID}/v2.0
+
+app:
+  jwt:
+    # FIX: And here as well
+    secret: ${JWT_SECRET}
+    expiration-ms: ${JWT_EXPIRATION_MS}
+    cookie-name: ${JWT_COOKIE_NAME}
+
+server:
+  ssl:
+    enabled: true
+    certificate: classpath:cert.pem
+    certificate-private-key: classpath:key.pem

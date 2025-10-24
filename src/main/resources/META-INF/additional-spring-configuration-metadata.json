@@ -1,0 +1,19 @@
+{
+  "properties": [
+    {
+      "name": "app.jwt.secret",
+      "type": "java.lang.String",
+      "description": "this is a jwt secret which is used to sign the jwt token"
+    },
+    {
+      "name": "app.jwt.expiration-ms",
+      "type": "java.lang.String",
+      "description": "this is the expiration time for the jwt token in milliseconds"
+    },
+    {
+      "name": "app.jwt.cookie-name",
+      "type": "java.lang.String",
+      "description": "this is the cookie name for the jwt token"
+    }
+  ]
+}
