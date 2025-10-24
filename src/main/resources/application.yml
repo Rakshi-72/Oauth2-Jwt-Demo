@@ -30,6 +30,7 @@ app:
     cookie-name: ${JWT_COOKIE_NAME}
 
 server:
+  port: 8443
   ssl:
     enabled: true
     certificate: classpath:cert.pem

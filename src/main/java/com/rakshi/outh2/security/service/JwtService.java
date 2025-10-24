@@ -1,17 +1,21 @@
 package com.rakshi.outh2.security.service;
-import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.io.Decoders;
-import io.jsonwebtoken.security.Keys;
+
+import java.util.Collections;
+import java.util.Date;
+import java.util.List;
+import java.util.function.Function;
+
+import javax.crypto.SecretKey;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.stereotype.Service;
 
-import javax.crypto.SecretKey;
-import java.util.Date;
-import java.util.List;
-import java.util.function.Function;
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.io.Decoders;
+import io.jsonwebtoken.security.Keys;
 
 @Service
 public class JwtService {
@@ -32,11 +36,10 @@ public class JwtService {
     }
 
     public String generateToken(OidcUser oidcUser) {
-        // Extract the groups claim from the OidcUser object
         List<String> groups = oidcUser.getClaimAsStringList("groups");
-
-        System.out.println("Groups:");
-        groups.forEach(System.out::println);
+        if (groups == null) {
+            groups = Collections.emptyList(); // Ensure groups is never null
+        }
 
         return Jwts.builder()
                 .subject(oidcUser.getEmail()) // Use email as the subject/username
